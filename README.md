@@ -77,18 +77,12 @@ Out of scope (for now):
 - Receives user request and campaign objective
 - Plans pipeline, calls specialist agents, merges outputs
 - Logs decisions and exposes reasoning summary
-- Specialist Agent: Topic Planner
-- Proposes post/reel topics aligned to campaign goal
-- Specialist Agent: Storyboard Planner
-- Designs scene/frame flow for reel/carousel
-- Produces frame-by-frame script for demo delivery
-- Specialist Agent: Music Direction
-- Suggests music style/direction and timing cues (no licensing automation in MVP)
 - Specialist Agent: Format Planner
 - Chooses length, frame count, and media mix per platform
 - Decides final format/size specs (post vs carousel vs reel/video, dimensions, duration, frame count) per objective and channel
-- Optional Specialist Agent: Copy Adapter
-- Rewrites captions/CTA per platform constraints
+- Specialist Agent: Storyboard Planner
+- Designs scene/frame flow for reel/carousel
+- Produces frame-by-frame script for demo delivery
 
 ### 6.3 Agent UX Requirements
 - User can chat with each agent directly.
@@ -126,19 +120,19 @@ Out of scope (for now):
 - Timezone/scheduling bugs can destroy trust quickly.
 
 ## 8) Build Plan
-Phase 1: Workspace model + main orchestrator + topic planner.
+Phase 1: Workspace model + main orchestrator.
 Phase 2: Add storyboard + format planner + frame-by-frame output.
 Phase 3: Approval workflow + export templates for 3 platforms.
 Phase 4: Optional image generation + quality checks.
 Phase 5: Add feedback loop for next-draft improvement + demo script.
 
-## 9) Open Questions We Must Answer
-- Is this single-brand only for hackathon demo?
-- Do we support text-only posts first, or text + image?
-- Is manual final approval mandatory before marking ready_to_post?
-- What are exact hackathon judging criteria and scoring weights?
-- Which 2 specialist agents are mandatory for MVP (max 2 beyond orchestrator)?
-- How will we score post quality internally before publish?
+## 9) Day 1-2 Decision Closure
+- Demo mode: single-brand workspace for hackathon.
+- Content support: text + image draft support; video output is storyboard-first.
+- Approval policy: manual final approval is mandatory before `ready_to_post`.
+- MVP specialist agents (beyond orchestrator): Format Planner and Storyboard Planner.
+- Internal quality scoring: use rubric in `docs/Quality-Gates.md` (Brand fit, Clarity, Hook strength, CTA quality, Production feasibility).
+- Judging criteria note: if official scoring weights are unknown, default demo emphasis is innovation (30%), execution quality (40%), business impact (30%).
 
 ## 11) Market Landscape and Differentiation (As of 2026-02-26)
 
@@ -186,3 +180,17 @@ Phase 5: Add feedback loop for next-draft improvement + demo script.
 - Must-have feature 2: Orchestrator + 2 specialist agents with visible task trace and editable outputs.
 - Must-have feature 3: Export-ready package generation in two modes (`ai_generated_asset`, `human_production_guide`).
 - One thing we will NOT build: Automatic publishing/API integrations to social platforms in MVP.
+
+## 12) Documentation Map
+- Full documentation index: `docs/README.md`
+- Architecture: `docs/Architecture.md`
+- Data model: `docs/DataModel.md`
+- API contract: `docs/API-Contract.md`
+- Agent contracts: `docs/Agent-Contracts.md`
+- Export package specs: `docs/Export-Packages.md`
+- Workflow and states: `docs/Workflow-And-States.md`
+- Quality gates: `docs/Quality-Gates.md`
+- 14-day plan: `docs/Execution-Plan-14D.md`
+- Demo runbook: `docs/Demo-Checklist.md`
+- Slide outline: `docs/Slides-Outline.md`
+- Risk register: `docs/Risk-Register.md`
