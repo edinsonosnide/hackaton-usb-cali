@@ -1,0 +1,65 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: contentforge/frontend:prod
+    container_name: contentforge-frontend-prod
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api/v1
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: contentforge/api:prod
+    container_name: contentforge-api-prod
+    environment:
+      CONTENTFORGE_DATABASE_URL: postgresql+psycopg://contentforge:${POSTGRES_PASSWORD}@db:5432/contentforge
+      CONTENTFORGE_EXPORT_ROOT_DIR: /var/lib/contentforge
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - contentforge_runtime:/var/lib/contentforge
+    restart: unless-stopped
+
+  worker:
+    image: contentforge/api:prod
+    container_name: contentforge-worker-prod
+    command: ["python", "/app/backend/app/worker.py"]
+    environment:
+      CONTENTFORGE_DATABASE_URL: postgresql+psycopg://contentforge:${POSTGRES_PASSWORD}@db:5432/contentforge
+      CONTENTFORGE_WORKER_TICK_SECONDS: "15"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: contentforge-db-prod
+    environment:
+      POSTGRES_DB: contentforge
+      POSTGRES_USER: contentforge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - contentforge_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U contentforge -d contentforge"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  contentforge_postgres_data:
+  contentforge_runtime:

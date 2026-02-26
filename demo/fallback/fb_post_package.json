@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "status_at_export": "ready_to_post"
+  },
+  "payload": {
+    "workspace_id": "demo_workspace",
+    "content_item_id": "demo_fb_post",
+    "package_type": "fb_post",
+    "execution_mode": "human_production_guide",
+    "version": 1,
+    "primary_angle": "Local CTA for downtown office workers",
+    "format_spec": {
+      "target_platform": "fb_post",
+      "content_type": "image+text"
+    },
+    "caption_draft": "Downtown Cali team: grab your 2x1 lunch combo today. Quick pickup, healthy choice, clear value.",
+    "hashtags": [
+      "#Cali",
+      "#LunchDeal"
+    ],
+    "storyboard": {
+      "notes": [
+        "Use real meal photo",
+        "Include pickup location in first line",
+        "Single CTA: order before 1PM"
+      ]
+    }
+  }
+}

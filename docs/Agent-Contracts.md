@@ -16,7 +16,14 @@
   "constraints": {
     "allowed_platforms": ["ig_reel", "ig_post", "fb_post"],
     "execution_mode": "human_production_guide"
-  }
+  },
+  "feedback_optimization_notes": [
+    {
+      "source": "feedback_loop_v1",
+      "title": "Weekly optimization 2026-02-20 to 2026-02-26",
+      "rules": ["Start with a direct hook in frame 1"]
+    }
+  ]
 }
 ```
 
@@ -26,6 +33,7 @@ Input:
 - desired targets
 - execution mode
 - prior feedback signals (optional)
+- weekly optimization notes (optional, from workspace knowledge)
 
 Output:
 ```json

@@ -5,6 +5,8 @@
 - At least one campaign brief prepared.
 - Sample knowledge items loaded.
 - Backup exported packages available locally.
+- Run `docker compose exec api python /app/backend/scripts/seed_demo_data.py` before demo start.
+- Keep `demo/run_demo_flow.ps1` ready for full scripted flow.
 
 ## 2) Live Demo Flow
 1. Show workspace and brand profile.
@@ -23,6 +25,7 @@
 - Agent trace and explainability: 1m
 - Export outputs: 2m
 - Value and close: 1m 15s
+- Target total speaking time: 6m 30s (leave 30s buffer).
 
 ## 4) Proof Points to Emphasize
 - Time saved from brief to package.
@@ -33,3 +36,4 @@
 - If generation fails live, use pre-generated artifacts.
 - If UI fails, walk through exported package files.
 - Keep one static screenshot per major step.
+- Fallback artifact location: `demo/fallback/`.

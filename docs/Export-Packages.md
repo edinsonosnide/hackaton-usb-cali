@@ -16,7 +16,7 @@
   "version": 1,
   "generated_at": "2026-02-26T22:00:00Z",
   "provenance": {
-    "agents": ["orchestrator", "topic_planner", "format_planner", "storyboard_planner"],
+    "agents": ["orchestrator", "format_planner", "storyboard_planner"],
     "human_overrides": 2
   }
 }
@@ -86,3 +86,15 @@ Suggested deliverables per export:
 - Increment version on any user edit after generation.
 - Keep immutable export history.
 - Do not overwrite prior exported package versions.
+- Repeated export requests with unchanged item data and same inputs must return the existing version (idempotent).
+
+## 9) Validation Rules
+- Export is allowed only when item status is `approved` or `ready_to_post`.
+- `package_type` must match the content item's `target_platform`.
+- `execution_mode` must match the content item's execution mode.
+- `ig_reel` export requires storyboard frames.
+- `ig_post` and `fb_post` exports require caption text.
+
+## 10) Runtime Output Location
+- API writes generated export payloads under runtime storage:
+- `<CONTENTFORGE_EXPORT_ROOT_DIR>/exports/{workspace_id}/{content_item_id}/{package_type}/v{version}/package.json`

@@ -44,6 +44,9 @@ Out of scope:
 - Full analytics suite
 - Autonomous growth strategy without human review
 
+Deployment approach:
+- Dockerized API + worker + PostgreSQL on one Docker host VM (EC2), with project-managed backup/restore operations.
+
 ## 6) Demo Script (5-7 minutes)
 1. Create workspace for a PYME brand.
 2. Enter campaign brief (goal, audience, offer, tone).

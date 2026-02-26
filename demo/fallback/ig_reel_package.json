@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "status_at_export": "ready_to_post"
+  },
+  "payload": {
+    "workspace_id": "demo_workspace",
+    "content_item_id": "demo_ig_reel",
+    "package_type": "ig_reel",
+    "execution_mode": "human_production_guide",
+    "version": 1,
+    "primary_angle": "Lunch combo for busy office workers",
+    "format_spec": {
+      "target_platform": "ig_reel",
+      "dimensions": "1080x1920",
+      "duration_seconds": 24,
+      "structure": [
+        "hook",
+        "problem",
+        "solution",
+        "cta"
+      ]
+    },
+    "caption_draft": "No time for lunch? Get a healthy 2x1 combo before 1PM and keep your day moving.",
+    "hashtags": [
+      "#Cali",
+      "#LunchBreak",
+      "#HealthyFood"
+    ],
+    "storyboard": {
+      "frames": [
+        {
+          "index": 1,
+          "time": "0-3",
+          "visual": "Office clock and stressed worker",
+          "text": "No time for lunch?"
+        },
+        {
+          "index": 2,
+          "time": "3-8",
+          "visual": "Fresh combo prepared",
+          "text": "2x1 healthy combo"
+        },
+        {
+          "index": 3,
+          "time": "8-15",
+          "visual": "Pickup counter",
+          "text": "Ready fast in Cali"
+        },
+        {
+          "index": 4,
+          "time": "15-24",
+          "visual": "Customer eating",
+          "text": "Order before 1PM"
+        }
+      ]
+    }
+  }
+}

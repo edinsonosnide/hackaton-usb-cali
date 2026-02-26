@@ -95,6 +95,13 @@
 - `improvement_notes` (text)
 - `created_at` (datetime)
 
+## Weekly Optimization Artifact (Stored in KnowledgeItem)
+- Reuses `KnowledgeItem` with:
+- `type = note`
+- `source = feedback_loop_v1`
+- `title = "Weekly optimization {week_start} to {week_end}"`
+- `content` containing summary metrics + recommended prompt/rule updates.
+
 ## 2) Relationship Summary
 - Workspace 1:N BrandProfile (MVP can enforce 1:1)
 - Workspace 1:N KnowledgeItem
@@ -114,3 +121,4 @@
 - Persist who approved/rejected items.
 - Persist timestamps for every state transition.
 - Persist export version history per content item.
+- Persist weekly optimization notes with explicit date windows for traceability.

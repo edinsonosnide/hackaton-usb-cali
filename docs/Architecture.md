@@ -10,13 +10,17 @@ Transform a campaign brief into ready-to-post content packages through an explai
 - Draft review/approval
 - Export center
 - Agent trace viewer
-- Stack: React.js + TypeScript + Tailwind CSS
+- Stack: Next.js (React.js) + TypeScript + Tailwind CSS
 
 2. Backend API
 - Request validation
 - Workflow orchestration
 - State transitions
 - Artifact storage references
+
+2.1 Worker Service
+- Async/background runtime for queue-driven tasks.
+- Current implementation is a heartbeat placeholder process to keep deployment topology ready for SQS integration.
 
 3. Orchestration Engine
 - Runs content pipelines
@@ -33,6 +37,7 @@ Transform a campaign brief into ready-to-post content packages through an explai
 - Product facts and constraints
 - Approved past examples
 - Performance feedback notes
+- Weekly optimization notes generated from feedback loop
 
 6. Export Builder
 - Builds standardized package outputs:
@@ -73,15 +78,18 @@ Transform a campaign brief into ready-to-post content packages through an explai
 - Autonomous strategy without human review.
 
 ## 6) Architecture Decisions (LOCKED)
-- Frontend stack: React.js + TypeScript + Tailwind CSS.
+- Frontend stack: Next.js (React.js) + TypeScript + Tailwind CSS.
+- Frontend runtime: Dockerized Next.js service (port `3000`) in both local and prod compose.
 - Backend API: FastAPI (Python 3.12).
 - Agent orchestration: LangGraph (fallback allowed: plain orchestrator service if simplification is required during hackathon).
 - Database: PostgreSQL.
+- Database runtime (local and deploy): Dockerized PostgreSQL container.
 - Async jobs: AWS SQS + Python worker service.
 - File storage: AWS S3 (exports and artifacts).
 - Auth: AWS Cognito (fallback allowed for demo-only: simple email/password auth).
 - Infra as Code: AWS CloudFormation.
-- Deployment target: AWS ECS Fargate (API + worker), AWS RDS PostgreSQL, AWS S3, AWS CloudWatch.
+- Deployment target: Dockerized services (frontend + API + worker + PostgreSQL) on a single Docker host (EC2 VM), plus AWS S3 and AWS CloudWatch.
+- Production compose definition: `docker-compose.prod.yml` at repository root.
 - Product mode: no direct social auto-publishing in MVP.
 - Output model: ready-to-post export packages only.
 - Export targets in MVP:
@@ -98,5 +106,11 @@ Transform a campaign brief into ready-to-post content packages through an explai
 - Data boundary: strict workspace isolation (no cross-workspace data access).
 - Explainability: every artifact must include agent provenance and task trace.
 
-## 7) Architecture Decisions (NOT LOCKED YET)
-- Minor implementation details only (naming conventions, module boundaries, CI/CD workflow).
+## 7) Open Implementation Details
+- Naming conventions.
+- Internal module boundaries.
+- CI/CD workflow specifics.
+
+## 8) Operational Risk Note (Accepted)
+- Running PostgreSQL in Docker for deployment is accepted for this project.
+- This trades simplicity for higher operational risk (backups, failover, upgrades are managed by us).

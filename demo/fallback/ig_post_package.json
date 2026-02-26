@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "status_at_export": "ready_to_post"
+  },
+  "payload": {
+    "workspace_id": "demo_workspace",
+    "content_item_id": "demo_ig_post",
+    "package_type": "ig_post",
+    "execution_mode": "human_production_guide",
+    "version": 1,
+    "primary_angle": "Carousel: pain -> offer -> CTA",
+    "format_spec": {
+      "target_platform": "ig_post",
+      "dimensions": "1080x1350",
+      "content_type": "carousel",
+      "slides": 3
+    },
+    "caption_draft": "Slide 1: lunch rush pain. Slide 2: 2x1 combo value. Slide 3: order before 1PM.",
+    "hashtags": [
+      "#CaliFood",
+      "#LunchPromo",
+      "#OfficeLunch"
+    ],
+    "storyboard": {
+      "slides": [
+        "Pain point: no lunch time",
+        "Offer: affordable healthy combo",
+        "CTA: order before 1PM"
+      ]
+    }
+  }
+}

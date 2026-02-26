@@ -134,6 +134,21 @@ Phase 5: Add feedback loop for next-draft improvement + demo script.
 - Internal quality scoring: use rubric in `docs/Quality-Gates.md` (Brand fit, Clarity, Hook strength, CTA quality, Production feasibility).
 - Judging criteria note: if official scoring weights are unknown, default demo emphasis is innovation (30%), execution quality (40%), business impact (30%).
 
+## 10) First Decisions (Locked)
+- App name: `ContentForge`
+- Target user (specific): PYMEs (small and medium-sized businesses) with limited marketing capacity that need weekly social content planning for one brand.
+- MVP deadline: 14 days from project start (hackathon demo-ready).
+- Export template #1: Instagram Reel Package (caption variants, hook, CTA, frame-by-frame storyboard, format specs).
+- Export template #2: Instagram Post Package (caption variants, carousel/image guidance, hashtag set, CTA, posting checklist).
+- Export template #3: Facebook Post Package (copy variants, link/post structure, CTA options, visual guidance, posting checklist).
+- MVP specialist agent #1: Format Planner Agent (decides post type, dimensions, duration, frame count, structure).
+- MVP specialist agent #2: Storyboard Planner Agent (creates shot-by-shot/frame-by-frame production guide).
+- Must-have feature 1: Workspace isolation with shared knowledge base per brand.
+- Must-have feature 2: Orchestrator + 2 specialist agents with visible task trace and editable outputs.
+- Must-have feature 3: Export-ready package generation in two modes (`ai_generated_asset`, `human_production_guide`).
+- One thing we will NOT build: Automatic publishing/API integrations to social platforms in MVP.
+- Deployment decision: Dockerized API + worker + PostgreSQL on a single Docker host VM (EC2), with managed backups by project team.
+
 ## 11) Market Landscape and Differentiation (As of 2026-02-26)
 
 ### 11.1 What Already Exists
@@ -166,20 +181,6 @@ Phase 5: Add feedback loop for next-draft improvement + demo script.
 ### 11.5 Positioning Statement
 - `ContentForge` is an AI-assisted social content planning and production copilot for PYMEs.
 - It helps small teams move from campaign brief to ready-to-post assets faster, with explainable agent decisions and frame-level production guidance.
-
-## 10) First Decisions (To Fill Next)
-- App name: `ContentForge`
-- Target user (specific): PYMEs (small and medium-sized businesses) with limited marketing capacity that need weekly social content planning for one brand.
-- MVP deadline: 14 days from project start (hackathon demo-ready).
-- Export template #1: Instagram Reel Package (caption variants, hook, CTA, frame-by-frame storyboard, format specs).
-- Export template #2: Instagram Post Package (caption variants, carousel/image guidance, hashtag set, CTA, posting checklist).
-- Export template #3: Facebook Post Package (copy variants, link/post structure, CTA options, visual guidance, posting checklist).
-- MVP specialist agent #1: Format Planner Agent (decides post type, dimensions, duration, frame count, structure).
-- MVP specialist agent #2: Storyboard Planner Agent (creates shot-by-shot/frame-by-frame production guide).
-- Must-have feature 1: Workspace isolation with shared knowledge base per brand.
-- Must-have feature 2: Orchestrator + 2 specialist agents with visible task trace and editable outputs.
-- Must-have feature 3: Export-ready package generation in two modes (`ai_generated_asset`, `human_production_guide`).
-- One thing we will NOT build: Automatic publishing/API integrations to social platforms in MVP.
 
 ## 12) Documentation Map
 - Full documentation index: `docs/README.md`

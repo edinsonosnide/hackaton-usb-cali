@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply m-0 min-h-screen bg-slatebg font-sans text-ink;
+  background-image: radial-gradient(circle at 10% 10%, #ffd9c7 0%, transparent 40%),
+    radial-gradient(circle at 90% 20%, #cbeee7 0%, transparent 35%);
+}
+
+#root {
+  @apply min-h-screen;
+}

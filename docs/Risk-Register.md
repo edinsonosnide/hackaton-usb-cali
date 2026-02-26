@@ -32,6 +32,11 @@
 - Likelihood: High
 - Mitigation: prioritize docs/contracts and core happy path first.
 
+4. Dockerized PostgreSQL operational load in deployment.
+- Impact: High
+- Likelihood: Medium
+- Mitigation: define backup schedule (`pg_dump`), restore drill, disk monitoring, and upgrade checklist.
+
 ## 3) Adoption Risks
 1. Users may prefer simple tools.
 - Impact: Medium
