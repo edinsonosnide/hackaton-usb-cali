@@ -106,6 +106,82 @@ export default function Page() {
     }
   }
 
+  async function loadExistingData() {
+    clearMessages();
+    setBusy(true);
+    try {
+      const workspaces = await apiFetch<Workspace[]>("/workspaces", { method: "GET" }, apiBase);
+      if (workspaces.length === 0) {
+        throw new Error("No workspaces found in database");
+      }
+
+      let selectedWorkspace = workspaces[0];
+      let briefs: CampaignBrief[] = [];
+      let plans: Array<{ id: string }> = [];
+
+      for (const candidate of workspaces) {
+        const candidateBriefs = await apiFetch<CampaignBrief[]>(
+          `/workspaces/${candidate.id}/campaign-briefs`,
+          { method: "GET" },
+          apiBase,
+          candidate.id,
+        );
+        const candidatePlans = await apiFetch<Array<{ id: string }>>(
+          `/workspaces/${candidate.id}/content-plans`,
+          { method: "GET" },
+          apiBase,
+          candidate.id,
+        );
+        if (candidateBriefs.length > 0 || candidatePlans.length > 0) {
+          selectedWorkspace = candidate;
+          briefs = candidateBriefs;
+          plans = candidatePlans;
+          break;
+        }
+      }
+
+      if (briefs.length === 0 && plans.length === 0) {
+        briefs = await apiFetch<CampaignBrief[]>(
+          `/workspaces/${selectedWorkspace.id}/campaign-briefs`,
+          { method: "GET" },
+          apiBase,
+          selectedWorkspace.id,
+        );
+        plans = await apiFetch<Array<{ id: string }>>(
+          `/workspaces/${selectedWorkspace.id}/content-plans`,
+          { method: "GET" },
+          apiBase,
+          selectedWorkspace.id,
+        );
+      }
+
+      setWorkspace(selectedWorkspace);
+      setBrief(briefs[0] ?? null);
+
+      if (plans.length > 0) {
+        const planData = await apiFetch<ContentPlan>(
+          `/workspaces/${selectedWorkspace.id}/content-plans/${plans[0].id}`,
+          { method: "GET" },
+          apiBase,
+          selectedWorkspace.id,
+        );
+        setPlan(planData);
+        setSelectedItemId(planData.content_items[0]?.id ?? "");
+      } else {
+        setPlan(null);
+        setSelectedItemId("");
+      }
+
+      setNotice(
+        `Loaded workspace ${selectedWorkspace.id} with ${briefs.length} brief(s) and ${plans.length} content plan(s)`,
+      );
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function createBrief(e: FormEvent) {
     e.preventDefault();
     if (!workspace) return;
@@ -289,7 +365,14 @@ export default function Page() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <HeaderPanel apiBase={apiBase} setApiBase={setApiBase} error={error} notice={notice} />
+      <HeaderPanel
+        apiBase={apiBase}
+        setApiBase={setApiBase}
+        error={error}
+        notice={notice}
+        busy={busy}
+        onLoadExisting={loadExistingData}
+      />
 
       <section className="grid gap-4 lg:grid-cols-3">
         <WorkspaceForm busy={busy} workspace={workspace} wsForm={wsForm} setWsForm={setWsForm} onSubmit={createWorkspace} />

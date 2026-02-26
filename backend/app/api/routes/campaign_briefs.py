@@ -34,6 +34,17 @@ def create_campaign_brief(workspace_id: str, payload: CampaignBriefCreate, db: S
     return brief
 
 
+@router.get("", response_model=list[CampaignBriefResponse])
+def list_campaign_briefs(workspace_id: str, db: Session = Depends(get_db)):
+    get_workspace_or_404(workspace_id, db)
+    query = (
+        select(CampaignBrief)
+        .where(CampaignBrief.workspace_id == workspace_id)
+        .order_by(CampaignBrief.created_at.desc())
+    )
+    return list(db.scalars(query).all())
+
+
 @router.get("/{brief_id}", response_model=CampaignBriefResponse)
 def get_campaign_brief(workspace_id: str, brief_id: str, db: Session = Depends(get_db)):
     get_workspace_or_404(workspace_id, db)

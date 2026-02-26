@@ -14,7 +14,7 @@ from app.api.deps import (
 from app.models.campaign_brief import CampaignBrief
 from app.models.common import ContentStatus
 from app.models.content_plan import ContentPlan
-from app.schemas.campaign import ContentPlanCreate, ContentPlanWithItemsResponse
+from app.schemas.campaign import ContentPlanCreate, ContentPlanResponse, ContentPlanWithItemsResponse
 from app.schemas.common import WorkflowRunResponse
 from app.schemas.content import ContentItemPatch, ContentItemResponse, ContentRejectRequest
 from app.services.orchestrator import run_initial_workflow
@@ -58,6 +58,17 @@ def create_content_plan(workspace_id: str, payload: ContentPlanCreate, db: Sessi
         status=result.status,
         workflow_run_id=result.workflow_run_id,
     )
+
+
+@router.get("/content-plans", response_model=list[ContentPlanResponse])
+def list_content_plans(workspace_id: str, db: Session = Depends(get_db)):
+    get_workspace_or_404(workspace_id, db)
+    query = (
+        select(ContentPlan)
+        .where(ContentPlan.workspace_id == workspace_id)
+        .order_by(ContentPlan.created_at.desc())
+    )
+    return list(db.scalars(query).all())
 
 
 @router.get("/content-plans/{plan_id}", response_model=ContentPlanWithItemsResponse)

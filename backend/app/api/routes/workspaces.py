@@ -31,6 +31,12 @@ def get_workspace(workspace_id: str, db: Session = Depends(get_db)):
     return get_workspace_or_404(workspace_id, db)
 
 
+@router.get("", response_model=list[WorkspaceResponse])
+def list_workspaces(db: Session = Depends(get_db)):
+    query = select(Workspace).order_by(Workspace.created_at.desc())
+    return list(db.scalars(query).all())
+
+
 @router.put("/{workspace_id}/brand-profile", response_model=BrandProfileResponse, dependencies=[Depends(require_workspace_scope)])
 def upsert_brand_profile(workspace_id: str, payload: BrandProfileUpsert, db: Session = Depends(get_db)):
     get_workspace_or_404(workspace_id, db)
